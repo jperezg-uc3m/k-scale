@@ -1,0 +1,16 @@
+# Environments
+.venv/
+__pycache__/
+*.egg-info/
+
+# Results and data
+Exp_*/
+run_metrics_*/
+*.parquet
+*.npz
+*.zip
+*.log
+
+# Notebooks to exclude
+kscale_attacks.ipynb
+imdea_spark.py

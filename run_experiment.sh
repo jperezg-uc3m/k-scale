@@ -1,0 +1,31 @@
+python3 imdea_spark.py run \
+  --deploy-mode cluster \
+  --executors 1 \
+  --memory 2g \
+  --conf spark.dynamicAllocation.enabled=false \
+  --conf spark.executor.cores=1 \
+  --conf spark.driver.cores=16 \
+  --conf spark.driver.memory=24g \
+  --conf spark.driver.memoryOverhead=4g \
+  --conf spark.yarn.submit.waitAppCompletion=false \
+  --conf spark.network.timeout=3600s \
+  --conf spark.rpc.askTimeout=3600s \
+  --conf spark.pyspark.python=./environment/bin/python \
+  --conf spark.pyspark.driver.python=./environment/bin/python \
+  --conf spark.yarn.appMasterEnv.OPENBLAS_NUM_THREADS=1 \
+  --conf spark.yarn.appMasterEnv.OMP_NUM_THREADS=1 \
+  --conf spark.yarn.appMasterEnv.MKL_NUM_THREADS=1 \
+  --conf spark.yarn.appMasterEnv.NUMBA_CACHE_DIR=/tmp/numba_cache \
+  --archives hdfs://namenode.hpc.nds:8020/user/jperezg/envs/kscale_driver_v1.tar.gz#environment \
+  job_pipeline_imdea.py \
+  --input       hdfs://namenode.hpc.nds:8020/user/jperezg/datasets/yjmob100k/yjmob100k-dataset1.parquet \
+  --out         hdfs://namenode.hpc.nds:8020/user/jperezg/kscale_runs/pipeline_14d_100k_K500 \
+  --source-format yjmob \
+  --sample-users  100000 \
+  --time-window-seconds 1209600 \
+  --K             500 \
+  --k-values      2\
+  --workers       14 \
+  --seed          42 \
+  --reciprocal-candidates \
+  --accuracy-metrics
